@@ -286,7 +286,10 @@ html[data-color-scheme='dark'] body.theme-madar { background-color: rgb(var(--th
   .s-product-card-entry .s-product-card-image img { transition: transform .7s $ease; }
   .s-product-card-entry:hover .s-product-card-image img { transform: scale(1.06); }
   .s-product-card-price, .s-product-card-sale-price h4 { color: var(--madar-berry); font-weight: 800; }
-  .s-product-card-promotion-title { background: var(--madar-dark); color: var(--madar-light); border-radius: 999px; }
+  // The starter paints the promotion pill red (product.scss, Tailwind bg-red-800): Madar's berry instead.
+  .s-product-card-entry .s-product-card-promotion-title {
+    background-color: var(--madar-berry) !important; color: #FFFFFF !important; border-radius: 999px;
+  }
   .s-product-card-content-footer .s-button-element {
     border-radius: 999px; font-weight: 700;
     background-color: var(--madar-pink); border-color: var(--madar-pink); color: var(--madar-dark);
