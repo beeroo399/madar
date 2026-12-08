@@ -1,0 +1,22 @@
+{#
+| Variable                     | Type     | Description |
+|------------------------------|----------|-------------|
+| component.items[]            | object[] |             |
+| component.items[].icon       | string   | sicon class |
+| component.items[].title      | string   |             |
+| component.items[].subtitle   | ?string  |             |
+| position                     | int      |             |
+#}
+<section component-id="{{ componentId }}" data-testid="store-home-madar-features" class="s-block madar-features madar-reveal">
+  <div class="container madar-features__grid">
+    {% for item in component.items %}
+      <div class="madar-feature" style="--d: {{ loop.index0 * 0.1 }}s">
+        <span class="madar-feature__icon"><i class="{{ item.icon ?: 'sicon-shipping-fast' }}"></i></span>
+        <div>
+          <strong>{{ item.title }}</strong>
+          {% if item.subtitle %}<span>{{ item.subtitle }}</span>{% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,36 @@
+{#
+| Variable                    | Type     | Description                     |
+|-----------------------------|----------|---------------------------------|
+| component.title             | ?string  |                                 |
+| component.all_text          | ?string  | "view all" link text            |
+| component.all_url           | ?string  |                                 |
+| component.categories[]      | object[] | selected categories             |
+| component.categories[].name | string   |                                 |
+| component.categories[].url  | string   |                                 |
+| component.categories[].image| ?string  |                                 |
+| position                    | int      |                                 |
+#}
+{% set card_styles = ['madar-card--emerald', 'madar-card--pink', 'madar-card--berry', 'madar-card--olive', 'madar-card--dark'] %}
+<section component-id="{{ componentId }}" data-testid="store-home-madar-categories" class="s-block madar-reveal">
+  <div class="container">
+    <div class="madar-head">
+      {% if component.title %}<h2 class="madar-head__title">{{ component.title }}</h2>{% endif %}
+      {% if component.all_text and component.all_url and component.all_url != '#' %}
+        <a class="madar-head__link" href="{{ component.all_url }}">{{ component.all_text }}</a>
+      {% endif %}
+    </div>
+    <div class="madar-cats">
+      {% for cat in component.categories %}
+        <a href="{{ cat.url }}" class="madar-cat {{ card_styles[loop.index0 % 5] }}" style="--d: {{ loop.index0 * 0.08 }}s">
+          {% if cat.image %}
+            <img src="{{ cat.image|cdn(400) }}" alt="{{ cat.name }}" loading="lazy" class="madar-cat__img">
+          {% else %}
+            <i class="{{ cat.icon ?: 'sicon-packed-box' }} madar-cat__icon"></i>
+          {% endif %}
+          <span class="madar-cat__name">{{ cat.name }}</span>
+          <span class="madar-cat__arrow" aria-hidden="true"><i class="sicon-keyboard_arrow_left"></i></span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

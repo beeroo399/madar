@@ -1,0 +1,73 @@
+{#
+| Variable                        | Type     | Description                                         |
+|---------------------------------|----------|-----------------------------------------------------|
+| component.slides[]              | object[] | slides                                              |
+| component.slides[].image        | string   | product image (transparent PNG works best)          |
+| component.slides[].kicker       | ?string  | small label above the title                         |
+| component.slides[].title        | ?string  |                                                     |
+| component.slides[].description  | ?string  |                                                     |
+| component.slides[].button_text  | ?string  |                                                     |
+| component.slides[].url          | ?string  |                                                     |
+| component.slides[].label        | ?string  | label shown on the open panel                       |
+| component.autoplay              | bool     |                                                     |
+| component.duration              | int      | seconds per slide                                   |
+| position                        | int      |                                                     |
+#}
+{% set panel_colors = ['var(--madar-pink)', 'var(--madar-emerald)', 'var(--madar-olive)', 'var(--madar-berry)'] %}
+{% set slides = component.slides|slice(0, 4) %}
+<section component-id="{{ componentId }}" data-testid="store-home-madar-hero"
+         class="s-block madar-hero"
+         id="madar-hero-{{ position }}"
+         data-autoplay="{{ component.autoplay is same as(false) ? 'false' : 'true' }}"
+         data-duration="{{ component.duration ?: 5 }}">
+  <div class="container madar-hero__inner">
+    <div class="madar-hero__texts">
+      {% for slide in slides %}
+        <div class="madar-hero__text {{ loop.first ? 'is-active' : '' }}" data-index="{{ loop.index0 }}">
+          {% if slide.kicker %}
+            <p class="madar-hero__kicker"><span class="madar-dot"></span>{{ slide.kicker }}</p>
+          {% endif %}
+          {% if slide.title %}
+            {% if loop.first %}<h2 class="madar-hero__title">{{ slide.title }}</h2>{% else %}<h3 class="madar-hero__title">{{ slide.title }}</h3>{% endif %}
+          {% endif %}
+          {% if slide.description %}
+            <p class="madar-hero__desc">{{ slide.description }}</p>
+          {% endif %}
+          {% if slide.button_text %}
+            <div class="madar-hero__ctas">
+              <a href="{{ slide.url ?: '#' }}" class="madar-btn madar-btn--pink">{{ slide.button_text }}</a>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="madar-hero__media">
+      <div class="madar-hero__panels">
+        {% for slide in slides %}
+          {% set c = panel_colors[loop.index0 % 4] %}
+          <button type="button" class="madar-hero__panel {{ loop.first ? 'is-active' : '' }}"
+                  data-index="{{ loop.index0 }}" style="--panel-bg: {{ c }}"
+                  aria-label="{{ slide.label ?: slide.title }}">
+            <span class="madar-hero__ring" aria-hidden="true"></span>
+            {% if slide.image %}
+              <img class="madar-hero__img" src="{{ slide.image|cdn(900) }}" alt="{{ slide.label ?: slide.title }}" {{ loop.first ? 'fetchpriority="high"' : 'loading="lazy"' }}>
+            {% else %}
+              <svg class="madar-hero__img madar-hero__ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"></rect><path d="M2 19h20"></path></svg>
+            {% endif %}
+            {% if slide.label %}
+              <span class="madar-hero__label">{{ slide.label }}</span>
+            {% endif %}
+          </button>
+        {% endfor %}
+      </div>
+      {% if slides|length > 1 %}
+        <div class="madar-hero__progress">
+          <span class="madar-hero__num" data-current>01</span>
+          <span class="madar-hero__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></span>
+          <span class="madar-hero__num">0{{ slides|length }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
