@@ -95,6 +95,17 @@
     },
     {
       "type": "boolean",
+      "icon": "sicon-color-palette",
+      "label": "استخدام ألوان مدار للأزرار والروابط",
+      "description": "عند الإيقاف يستخدم الثيم اللون الأساسي للمتجر من إعدادات سلة",
+      "id": "madar_brand_palette",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
       "icon": "sicon-toggle-off",
       "label": "حركات الظهور عند التمرير",
       "description": "تظهر الأقسام وبطاقات المنتجات بحركة ناعمة أثناء التمرير",

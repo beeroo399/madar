@@ -28,6 +28,21 @@ function colorSetting(settings: Record<string, unknown> | undefined, id: keyof t
 export function MadarVars() {
   const { theme } = useTwilight();
   const settings = theme?.settings as Record<string, unknown> | undefined;
+  // Madar's pink and dark replace the store's own brand colour (which the engine
+  // writes inline on <html>, hence !important) unless the merchant turns it off.
+  const brand =
+    settings?.madar_brand_palette === false
+      ? ''
+      : ':root{' +
+        '--color-primary:var(--madar-pink)!important;' +
+        '--color-primary-dark:var(--madar-berry)!important;' +
+        '--color-primary-light:color-mix(in srgb,var(--madar-pink) 70%,#fff)!important;' +
+        '--color-secondary:var(--madar-pink)!important;' +
+        '--color-title:var(--madar-dark)!important;' +
+        '--color-primary-reverse:var(--madar-dark)!important;' +
+        '--color-text-reverse:var(--madar-dark)!important;' +
+        '--color-reverse-text:var(--madar-dark)!important;' +
+        '}';
   const css =
     ':root{' +
     `--madar-dark:${colorSetting(settings, 'madar_color_dark')};` +
@@ -36,7 +51,8 @@ export function MadarVars() {
     `--madar-emerald:${colorSetting(settings, 'madar_color_emerald')};` +
     `--madar-olive:${colorSetting(settings, 'madar_color_olive')};` +
     `--madar-bg:${colorSetting(settings, 'madar_color_bg')};` +
-    '}';
+    '}' +
+    brand;
   return <style id="madar-vars" dangerouslySetInnerHTML={{ __html: css }} />;
 }
 
