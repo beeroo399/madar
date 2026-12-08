@@ -1,7 +1,7 @@
 {
-  "name": "theme-madar",
+  "name": "theme-madaar",
   "version": "1.0.0",
-  "description": "Madar — animated Salla React theme for electronics stores (built on the Raed React starter)",
+  "description": "Madaar — animated Salla React theme for electronics stores (built on the Raed React starter)",
   "type": "module",
   "scripts": {
     "dev": "vite dev",
