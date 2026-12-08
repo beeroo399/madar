@@ -215,7 +215,8 @@ html[data-color-scheme='dark'] body.theme-madar { background-color: rgb(var(--th
 }
 
 /* ---------- categories ---------- */
-.madar-cats { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+// auto-fit: a few cards stretch across the row instead of leaving empty columns.
+.madar-cats { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 .madar-cat {
   position: relative; overflow: hidden; border-radius: 22px; padding: 1.5rem; min-height: 230px;
   display: flex; flex-direction: column; justify-content: space-between;
@@ -252,7 +253,7 @@ html[data-color-scheme='dark'] body.theme-madar { background-color: rgb(var(--th
 .madar-tabs {
   &__nav { display: flex; gap: .5rem; overflow-x: auto; max-width: 100%; }
   &__panel { animation: madar-rise .6s $ease both; }
-  &__grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+  &__grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 }
 
 /* ---------- features band ---------- */
