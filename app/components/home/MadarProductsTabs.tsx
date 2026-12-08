@@ -8,6 +8,8 @@ import { blockLimit } from '../../lib/blockLimit';
 
 interface Category {
   id?: number | string;
+  /** The raw numeric id; `id` can be a hashed string ("xzjvNQ"). */
+  id_?: number;
   name?: string;
 }
 
@@ -25,15 +27,19 @@ export interface MadarProductsTabsProps {
 interface Tab {
   key: string;
   label: string;
-  categoryId?: number;
+  categoryId?: number | string;
 }
 
 /** One tab's products: the latest products, or one category's. */
-function TabProducts({ categoryId, limit }: { categoryId?: number; limit: number }) {
+function TabProducts({ categoryId, limit }: { categoryId?: number | string; limit: number }) {
   const { data: result, isSuccess, isError } = useQuery(
     product.queries.list(
       categoryId
-        ? { source: 'categories', sourceValue: [categoryId], perPage: limit }
+        ? {
+            source: 'categories',
+            sourceValue: typeof categoryId === 'number' ? [categoryId] : categoryId,
+            perPage: limit,
+          }
         : { source: 'latest', perPage: limit }
     )
   );
@@ -65,7 +71,15 @@ export const MadarProductsTabs = memo(function MadarProductsTabs({ data }: Madar
     ...(data.categories ?? [])
       .filter((cat) => cat?.id && cat?.name)
       .slice(0, 5)
-      .map((cat) => ({ key: String(cat.id), label: cat.name!, categoryId: Number(cat.id) })),
+      .map((cat) => {
+        // Prefer the numeric id; a hashed `id` is passed through as the API sent it.
+        const numeric = Number(cat.id_ ?? cat.id);
+        return {
+          key: String(cat.id),
+          label: cat.name!,
+          categoryId: Number.isFinite(numeric) ? numeric : String(cat.id),
+        };
+      }),
   ];
   const [active, setActive] = useState(tabs[0].key);
   const current = tabs.find((tab) => tab.key === active) ?? tabs[0];

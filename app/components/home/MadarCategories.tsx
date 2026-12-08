@@ -1,4 +1,6 @@
 import { memo } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { category } from '@salla.sa/twilight-theme-engine/api/category';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { getCdnImageUrl } from '@salla.sa/twilight-theme-engine/utils/cdn-image';
 import { blockLinkUrl } from '../../lib/blockLink';
@@ -6,8 +8,8 @@ import { blockLinkUrl } from '../../lib/blockLink';
 interface Category {
   id?: number | string;
   url?: string;
-  icon?: string;
-  image?: string;
+  icon?: string | null;
+  image?: string | null;
   name?: string;
 }
 
@@ -26,12 +28,24 @@ export interface MadarCategoriesProps {
 /** Card colours, in order; they repeat after five. */
 const CARD_STYLES = ['emerald', 'pink', 'berry', 'olive', 'dark'];
 
+/** How many of the store's categories show when the merchant picked none. */
+const MAX_FALLBACK = 8;
+
 /**
  * `madar-categories` home block: the merchant's chosen categories as colour cards
  * that lift and tilt their picture on hover. Styling: `04-components/madar.scss`.
  */
 export const MadarCategories = memo(function MadarCategories({ data }: MadarCategoriesProps) {
-  const categories = (data.categories ?? []).filter((cat) => cat?.url && cat?.name);
+  const chosen = (data.categories ?? []).filter((cat) => cat?.url && cat?.name);
+  // None picked yet (a fresh install, or the editor before the merchant chooses):
+  // show the store's own top-level categories so the block is never empty.
+  const { data: storeCategories } = useQuery({
+    ...category.queries.list(),
+    enabled: chosen.length === 0,
+  });
+  const categories = chosen.length
+    ? chosen
+    : (storeCategories ?? []).filter((cat) => cat?.url && cat?.name).slice(0, MAX_FALLBACK);
   if (!categories.length) return null;
 
   const allUrl = blockLinkUrl({ url: data.all_url, url__type: data.all_url__type });

@@ -13,6 +13,15 @@ vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
   ),
 }));
 
+// The categories block falls back to the store's categories through React Query.
+const storeCategories = vi.hoisted(() => ({ list: [] as Array<{ id: number; name: string; url: string }> }));
+vi.mock('@tanstack/react-query', () => ({
+  useQuery: () => ({ data: storeCategories.list }),
+}));
+vi.mock('@salla.sa/twilight-theme-engine/api/category', () => ({
+  category: { queries: { list: () => ({ queryKey: ['categories'] }) } },
+}));
+
 vi.mock('@salla.sa/twilight-theme-engine/utils/cdn-image', () => ({
   getCdnImageUrl: (src?: string) => src,
 }));
@@ -66,9 +75,21 @@ describe('MadarCategories', () => {
     expect(cards[1].className).toContain('madar-card--pink');
   });
 
-  it('renders nothing without categories', () => {
+  it('renders nothing when neither the block nor the store has categories', () => {
+    storeCategories.list = [];
     const { container } = render(<MadarCategories data={{ categories: [] }} />);
     expect(container.innerHTML).toBe('');
+  });
+
+  it("shows the store's own categories when none are picked", () => {
+    storeCategories.list = [
+      { id: 1, name: 'Phones', url: '/phones' },
+      { id: 2, name: 'Audio', url: '/audio' },
+      { id: 3, name: 'Watches', url: '/watches' },
+    ];
+    const { container } = render(<MadarCategories data={{ categories: [] }} />);
+    expect(container.querySelectorAll('a.madar-cat')).toHaveLength(3);
+    storeCategories.list = [];
   });
 });
 
