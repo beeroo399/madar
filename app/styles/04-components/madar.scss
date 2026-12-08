@@ -1,0 +1,311 @@
+/* ==========================================================================
+   MADAR — vibrant animated layer
+   Palette: CSS variables written by components/layout/MadarTheme.tsx from the
+   theme settings (`madar_color_*`). Home blocks: components/home/Madar*.tsx.
+   ========================================================================== */
+
+$ease: cubic-bezier(.2, .7, .2, 1);
+$swing: cubic-bezier(.65, 0, .35, 1);
+
+:root {
+  --madar-dark: #102B30;
+  --madar-pink: #F44A88;
+  --madar-berry: #BE3A6B;
+  --madar-emerald: #037356;
+  --madar-olive: #B5BC66;
+  --madar-bg: #F6F7EC;
+  --madar-light: #F6F7EC;
+  --madar-muted: #C9D2C9;
+}
+
+@keyframes madar-rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+@keyframes madar-drift { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(-2deg); } }
+@keyframes madar-spin { to { transform: rotate(360deg); } }
+@keyframes madar-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes madar-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--madar-pink) 55%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
+@keyframes madar-shine { 0% { transform: translateX(160%) skewX(-20deg); } 100% { transform: translateX(-260%) skewX(-20deg); } }
+@keyframes madar-fill { from { transform: scaleX(0); } }
+
+/* ---------- page ground (light mode only: dark mode keeps its own tokens) ---------- */
+html body.theme-madar { background-color: var(--madar-bg); }
+html[data-color-scheme='dark'] body.theme-madar { background-color: rgb(var(--theme-page)); }
+@media (prefers-color-scheme: dark) {
+  html[data-color-scheme='system'] body.theme-madar { background-color: rgb(var(--theme-page)); }
+}
+
+.theme-madar ::selection { background: var(--madar-pink); color: var(--madar-dark); }
+
+/* ---------- shared bits ---------- */
+.madar-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--madar-pink); animation: madar-blink 1.6s ease-in-out infinite;
+}
+
+.madar-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: 0 1.9rem; border-radius: 999px;
+  font-weight: 700; font-size: .95rem;
+  transition: transform .3s $ease, box-shadow .3s;
+  &:hover { transform: translateY(-2px); }
+  &--pink {
+    background: var(--madar-pink); color: var(--madar-dark);
+    &:hover { color: var(--madar-dark); box-shadow: 0 14px 28px -14px var(--madar-pink); }
+  }
+}
+
+.madar-pill {
+  min-height: 44px; padding: 0 1.25rem; border-radius: 999px; white-space: nowrap;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font-weight: 500; font-size: .9rem; transition: all .35s $ease;
+  &:hover { border-color: currentColor; }
+  &.is-active { background: var(--madar-dark); color: var(--madar-light); border-color: var(--madar-dark); }
+}
+
+.madar-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 1rem; margin-bottom: 1.75rem;
+  &__title { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.25; }
+  &__link {
+    font-weight: 600; padding-bottom: 2px; border-bottom: 2px solid var(--madar-pink);
+    transition: color .3s;
+    &:hover { color: var(--madar-berry); }
+  }
+}
+
+/* ---------- scroll reveal (CSS only, where the browser supports view timelines) ---------- */
+@supports (animation-timeline: view()) {
+  .madar-motion {
+    .s-block:not(.s-block--madar-hero):not(:first-of-type),
+    .madar-cat,
+    .s-product-card-entry {
+      animation: madar-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* ---------- announcement + header ---------- */
+.madar-announce {
+  background: var(--madar-pink); color: var(--madar-dark);
+  text-align: center; font-size: .85rem; font-weight: 700;
+  &__inner { display: block; padding: .55rem 1rem; color: inherit; }
+  a.madar-announce__inner:hover { color: var(--madar-dark); text-decoration: underline; }
+}
+
+.theme-madar {
+  .site-header__safe-area,
+  .site-header__bar,
+  .site-header__bar.is-scrolled,
+  .site-header__topnav {
+    background-color: var(--madar-dark);
+    border-color: transparent;
+    color: var(--madar-light);
+  }
+  .site-header__topnav { border-bottom: 1px solid color-mix(in srgb, var(--madar-light) 10%, transparent); }
+  .site-header__bar,
+  .site-header__topnav {
+    .header-action, .site-header__mainmenu a, .site-header__topnav-menu a, .s-user-menu-trigger { color: var(--madar-light); }
+    .site-header__mainmenu a { opacity: .85; transition: opacity .3s, color .3s; }
+    .site-header__mainmenu a:hover { opacity: 1; color: var(--madar-pink); }
+    .s-cart-summary-count { background: var(--madar-pink); color: var(--madar-dark); font-weight: 700; }
+  }
+  .site-header__mainmenu .sub-menu a, .site-header__mainmenu [class*='dropdown'] a { color: inherit; opacity: 1; }
+  .site-header__intro { background: var(--madar-dark); color: var(--madar-muted); }
+  .site-header__intro-title { color: var(--madar-light); }
+}
+
+/* ---------- hero ---------- */
+.s-block--madar-hero { margin-top: 0 !important; background: var(--madar-dark); }
+
+.madar-hero {
+  color: var(--madar-light); padding: 1.75rem 0 3rem;
+  &__inner { display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: stretch; }
+  &__texts { flex: 1 1 360px; min-width: 0; display: grid; align-items: center; }
+  &__text {
+    grid-area: 1 / 1; display: flex; flex-direction: column; gap: 1.1rem;
+    visibility: hidden; opacity: 0; transition: visibility 0s .5s, opacity .4s;
+    &.is-active {
+      visibility: visible; opacity: 1; transition: opacity .3s;
+      > * { animation: madar-rise .9s $ease both; }
+      > :nth-child(2) { animation-delay: .12s; }
+      > :nth-child(3) { animation-delay: .24s; }
+      > :nth-child(4) { animation-delay: .36s; }
+    }
+  }
+  &__kicker { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: .9rem; color: var(--madar-olive); }
+  &__title { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1.15; color: var(--madar-light); }
+  &__desc { font-size: 1.05rem; line-height: 1.85; color: var(--madar-muted); max-width: 440px; }
+  &__ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .25rem; }
+
+  &__media { flex: 1.4 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 1.1rem; }
+  &__panels { display: flex; gap: .9rem; height: clamp(320px, 40vw, 520px); }
+  &__panel {
+    position: relative; overflow: hidden; min-width: 0; flex: 1 1 0; padding: 0;
+    border: 0; border-radius: 26px; background: var(--panel-bg); color: var(--madar-dark);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: flex-grow .95s $swing, filter .4s;
+    &.is-active { flex-grow: 3.2; }
+    &:not(.is-active):hover { filter: brightness(1.07); }
+    &:focus-visible { outline: 3px solid var(--madar-light); outline-offset: 3px; }
+  }
+  &__ring {
+    position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%;
+    border: 2px dashed currentColor; opacity: .25; animation: madar-spin 18s linear infinite;
+  }
+  &__img {
+    position: relative; width: 78%; height: auto; max-height: 82%; object-fit: contain;
+    transform: scale(.55); transition: transform .95s $swing;
+    filter: drop-shadow(0 24px 30px rgba(16, 43, 48, .35));
+  }
+  &__panel.is-active &__img { transform: scale(1); }
+  &__ph { width: 40%; filter: none; }
+  &__label {
+    position: absolute; bottom: 18px; inset-inline-start: 18px;
+    background: var(--madar-dark); color: var(--madar-light); font-size: .85rem;
+    padding: .35rem .9rem; border-radius: 999px;
+    opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s;
+  }
+  &__panel.is-active &__label { opacity: 1; transform: none; transition-delay: .5s; }
+
+  &__progress { display: flex; align-items: center; justify-content: center; gap: .9rem; }
+  &__num { font-size: .8rem; color: var(--madar-muted); min-width: 2rem; text-align: center; font-variant-numeric: tabular-nums; }
+  &__bar {
+    width: 220px; max-width: 50%; height: 4px; border-radius: 4px; overflow: hidden;
+    background: color-mix(in srgb, var(--madar-light) 18%, transparent);
+    i { display: block; height: 100%; background: var(--madar-pink); border-radius: 4px; transform: scaleX(0); transform-origin: right; }
+  }
+  [dir='ltr'] &__bar i { transform-origin: left; }
+
+  @media (max-width: 767px) {
+    &__panels { height: 300px; }
+    &__panel.is-active { flex-grow: 4; }
+  }
+}
+
+/* the floating image only once the page can animate */
+@media (prefers-reduced-motion: no-preference) {
+  .madar-hero__panel.is-active .madar-hero__img { animation: madar-drift 5s ease-in-out infinite; }
+}
+
+/* ---------- categories ---------- */
+.madar-cats { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.madar-cat {
+  position: relative; overflow: hidden; border-radius: 22px; padding: 1.5rem; min-height: 230px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform .45s $ease, box-shadow .45s;
+  &:hover { transform: translateY(-8px); box-shadow: 0 24px 40px -22px rgba(16, 43, 48, .55); }
+  &__img { width: 110px; height: 110px; object-fit: contain; transition: transform .6s $ease; }
+  &__icon { font-size: 3.5rem; transition: transform .6s $ease; }
+  &:hover &__img, &:hover &__icon { transform: scale(1.12) rotate(-4deg); }
+  &__name { font-size: 1.2rem; font-weight: 700; }
+  &__arrow {
+    position: absolute; top: 1.25rem; inset-inline-end: 1.25rem; width: 40px; height: 40px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .22); opacity: 0; transform: translateY(-8px); transition: all .4s $ease;
+  }
+  &:hover &__arrow, &:focus-visible &__arrow { opacity: 1; transform: none; }
+}
+[dir='ltr'] .madar-cat__arrow i { display: inline-block; transform: scaleX(-1); }
+
+.madar-card {
+  &--emerald { background: var(--madar-emerald); color: var(--madar-light); }
+  &--pink { background: var(--madar-pink); color: var(--madar-dark); }
+  &--berry { background: var(--madar-berry); color: #FFFFFF; }
+  &--olive { background: var(--madar-olive); color: var(--madar-dark); }
+  &--dark { background: var(--madar-dark); color: var(--madar-light); }
+  &--emerald, &--pink, &--berry, &--olive, &--dark { &:hover { color: inherit; } }
+}
+
+/* ---------- product tabs ---------- */
+.madar-tabs {
+  &__nav { display: flex; gap: .5rem; overflow-x: auto; max-width: 100%; }
+  &__panel { animation: madar-rise .6s $ease both; }
+  &__grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+}
+
+/* ---------- features band ---------- */
+.s-block--madar-features { background: var(--madar-emerald); }
+.madar-features {
+  color: var(--madar-light); padding: 2.75rem 0;
+  &__grid { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+}
+.madar-feature {
+  display: flex; align-items: center; gap: 1rem;
+  &__icon {
+    width: 56px; height: 56px; flex: 0 0 auto; border-radius: 18px;
+    background: color-mix(in srgb, var(--madar-light) 12%, transparent);
+    display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--madar-olive);
+    transition: transform .5s $ease;
+  }
+  &:hover &__icon { transform: rotate(-10deg) scale(1.08); }
+  strong { display: block; font-weight: 700; }
+  span { font-size: .85rem; opacity: .85; }
+}
+
+/* ---------- product card ---------- */
+.theme-madar {
+  .s-product-card-entry {
+    border-radius: 22px;
+    transition: transform .45s $ease, box-shadow .45s;
+    &:hover { transform: translateY(-8px); box-shadow: 0 24px 40px -22px rgba(16, 43, 48, .45); }
+  }
+  .s-product-card-entry .s-product-card-image { border-radius: 16px; overflow: hidden; }
+  .s-product-card-entry .s-product-card-image img { transition: transform .7s $ease; }
+  .s-product-card-entry:hover .s-product-card-image img { transform: scale(1.06); }
+  .s-product-card-price, .s-product-card-sale-price h4 { color: var(--madar-berry); font-weight: 800; }
+  .s-product-card-promotion-title { background: var(--madar-dark); color: var(--madar-light); border-radius: 999px; }
+  .s-product-card-content-footer .s-button-element {
+    border-radius: 999px; font-weight: 700;
+    background-color: var(--madar-pink); border-color: var(--madar-pink); color: var(--madar-dark);
+    transition: transform .3s $ease, box-shadow .3s;
+    &:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -12px var(--madar-pink); }
+  }
+}
+
+/* ---------- product page ---------- */
+.theme-madar {
+  .product-gallery { border-radius: 28px; overflow: hidden; }
+  .product-form .s-add-product-button-main .s-button-element,
+  .s-add-product-button-main .s-button-element {
+    min-height: 54px; border-radius: 999px;
+    background-color: var(--madar-pink); border-color: var(--madar-pink); color: var(--madar-dark); font-weight: 700;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-madar .product-form .s-add-product-button-main .s-button-element { animation: madar-pulse 1.8s ease-out infinite; }
+}
+
+/* ---------- cart ---------- */
+.theme-madar {
+  .cart-item {
+    border-radius: 22px;
+    transition: transform .4s $ease, box-shadow .4s;
+    &:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -24px rgba(16, 43, 48, .45); }
+  }
+  salla-cart-summary-card .s-button-element,
+  .s-cart-summary-card .s-button-element {
+    position: relative; overflow: hidden; border-radius: 999px; font-weight: 800;
+    background-color: var(--madar-pink); border-color: var(--madar-pink); color: var(--madar-dark);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-madar salla-cart-summary-card .s-button-element::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
+    background: rgba(255, 255, 255, .3); animation: madar-shine 2.8s ease-in-out infinite;
+  }
+}
+
+/* ---------- footer ---------- */
+.theme-madar .store-footer {
+  background-color: var(--madar-dark);
+  color: var(--madar-muted);
+  a:hover { color: var(--madar-pink); }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .madar-hero *, .madar-dot, .madar-cat, .madar-feature, .madar-tabs__panel {
+    animation: none !important; transition: none !important;
+  }
+}
