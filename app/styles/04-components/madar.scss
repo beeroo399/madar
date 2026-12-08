@@ -130,6 +130,11 @@ html[data-color-scheme='dark'] body.theme-madar { background-color: rgb(var(--th
     .site-header__mainmenu a { opacity: .85; transition: opacity .3s, color .3s; }
     .site-header__mainmenu a:hover { opacity: 1; color: var(--madar-pink); }
     .s-cart-summary-count { background: var(--madar-pink); color: var(--madar-dark); font-weight: 700; }
+    // The bag icon is coloured `var(--color-text)` (dark) by the component: on Madar's
+    // dark bar it takes the light icon colour like the others.
+    .header-action .s-cart-summary-wrapper,
+    .header-action .s-cart-summary-wrapper svg { color: var(--madar-light); }
+    .header-action:hover .s-cart-summary-wrapper { color: var(--madar-pink); }
   }
   .site-header__mainmenu .sub-menu a, .site-header__mainmenu [class*='dropdown'] a { color: inherit; opacity: 1; }
   .site-header__intro { background: var(--madar-dark); color: var(--madar-muted); }
