@@ -86,11 +86,32 @@ html[data-color-scheme='dark'] body.theme-madar { background-color: rgb(var(--th
 }
 
 /* ---------- announcement + header ---------- */
+@keyframes madar-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes madar-marquee-rtl { from { transform: translateX(0); } to { transform: translateX(50%); } }
+
 .madar-announce {
   background: var(--madar-pink); color: var(--madar-dark);
-  text-align: center; font-size: .85rem; font-weight: 700;
-  &__inner { display: block; padding: .55rem 1rem; color: inherit; }
-  a.madar-announce__inner:hover { color: var(--madar-dark); text-decoration: underline; }
+  text-align: center; font-size: .85rem; font-weight: 700; overflow: hidden;
+  &__inner { display: block; padding: .55rem 0; color: inherit; }
+  a.madar-announce__inner:hover { color: var(--madar-dark); }
+  &__static { display: block; padding: 0 1rem; }
+  &__track { display: flex; width: max-content; }
+  &__group { display: flex; flex: 0 0 auto; }
+  &__item {
+    display: inline-flex; align-items: center; white-space: nowrap; padding-inline: 1.75rem;
+    &::after { content: '\2022'; margin-inline-start: 3.5rem; opacity: .55; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .madar-announce.is-moving .madar-announce__track { animation: madar-marquee 28s linear infinite; }
+  [dir='rtl'] .madar-announce.is-moving .madar-announce__track { animation-name: madar-marquee-rtl; }
+  .madar-announce.is-moving:hover .madar-announce__track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .madar-announce.is-moving .madar-announce__track { flex-wrap: wrap; width: auto; justify-content: center; }
+  .madar-announce.is-moving .madar-announce__group:last-child,
+  .madar-announce.is-moving .madar-announce__item:not(:first-child) { display: none; }
+  .madar-announce.is-moving .madar-announce__item::after { display: none; }
 }
 
 .theme-madar {

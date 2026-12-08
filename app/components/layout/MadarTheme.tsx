@@ -40,27 +40,58 @@ export function MadarVars() {
   return <style id="madar-vars" dangerouslySetInnerHTML={{ __html: css }} />;
 }
 
-/** The announcement strip above the header (`madar_announcement`, `madar_announcement_url`). */
+/** How many times the text repeats in one half of the moving strip, so it always fills the width. */
+const MARQUEE_REPEAT = 6;
+
+/**
+ * The announcement strip above the header (`madar_announcement`, `madar_announcement_url`).
+ * Scrolls as a ticker unless `madar_announcement_motion` is off or the shopper asked
+ * for reduced motion (madar.scss); the screen reader reads the text once.
+ */
 export function MadarAnnouncement() {
   const { theme } = useTwilight();
   const settings = theme?.settings as Record<string, unknown> | undefined;
   const text = settings?.madar_announcement;
   if (typeof text !== 'string' || !text.trim()) return null;
 
+  const moving = settings?.madar_announcement_motion !== false;
   const rawUrl = settings?.madar_announcement_url;
   const url =
     typeof rawUrl === 'string'
       ? rawUrl.trim()
       : blockLinkUrl(rawUrl as { url?: unknown; url__type?: unknown } | undefined);
 
-  return (
-    <div className="madar-announce">
-      {url && url !== '#' ? (
-        <Link to={url} className="container madar-announce__inner">
+  const half = (copy: number) => (
+    <span className="madar-announce__group" aria-hidden={copy > 0 ? true : undefined}>
+      {Array.from({ length: MARQUEE_REPEAT }, (_, i) => (
+        <span
+          key={i}
+          className="madar-announce__item"
+          aria-hidden={copy === 0 && i > 0 ? true : undefined}
+        >
           {text}
+        </span>
+      ))}
+    </span>
+  );
+
+  const content = moving ? (
+    <span className="madar-announce__track">
+      {half(0)}
+      {half(1)}
+    </span>
+  ) : (
+    <span className="madar-announce__static">{text}</span>
+  );
+
+  return (
+    <div className={`madar-announce${moving ? ' is-moving' : ''}`}>
+      {url && url !== '#' ? (
+        <Link to={url} className="madar-announce__inner">
+          {content}
         </Link>
       ) : (
-        <p className="container madar-announce__inner">{text}</p>
+        <p className="madar-announce__inner">{content}</p>
       )}
     </div>
   );

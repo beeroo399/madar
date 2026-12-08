@@ -82,6 +82,20 @@
     {
       "type": "boolean",
       "icon": "sicon-toggle-off",
+      "label": "تحريك شريط الإعلان",
+      "description": "يتحرك النص بشكل مستمر، ويتوقف عند مرور الماوس",
+      "id": "madar_announcement_motion",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
       "label": "حركات الظهور عند التمرير",
       "description": "تظهر الأقسام وبطاقات المنتجات بحركة ناعمة أثناء التمرير",
       "id": "madar_motion",
