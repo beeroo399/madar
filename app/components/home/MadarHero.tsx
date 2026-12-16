@@ -27,10 +27,10 @@ export interface MadarHeroProps {
 
 /** Panel colours, in order; they repeat after four slides. */
 const PANEL_COLORS = [
-  'var(--madar-pink)',
-  'var(--madar-emerald)',
-  'var(--madar-olive)',
-  'var(--madar-berry)',
+  'var(--madar-accent)',
+  'var(--madar-slate)',
+  'var(--madar-cream)',
+  'var(--madar-price)',
 ];
 
 const MAX_SLIDES = 4;
@@ -132,7 +132,7 @@ export const MadarHero = memo(function MadarHero({ data }: MadarHeroProps) {
                 {slide.button_text && url && (
                   <div className="madar-hero__ctas">
                     {/* Inactive slides are `visibility: hidden`, so their links leave the tab order. */}
-                    <Link to={url} className="madar-btn madar-btn--pink">
+                    <Link to={url} className="madar-btn madar-btn--cta">
                       {slide.button_text}
                     </Link>
                   </div>

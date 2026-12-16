@@ -14,3 +14,7 @@ export { MadarHero } from './MadarHero';
 export { MadarCategories } from './MadarCategories';
 export { MadarProductsTabs } from './MadarProductsTabs';
 export { MadarFeatures } from './MadarFeatures';
+export { MadarDeal } from './MadarDeal';
+export { MadarFinder } from './MadarFinder';
+export { MadarSpotlight } from './MadarSpotlight';
+export { MadarBrands } from './MadarBrands';

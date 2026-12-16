@@ -15,7 +15,7 @@ export interface MadarFeaturesProps {
 }
 
 /**
- * `madar-features` home block: an emerald band of store promises (shipping,
+ * `madar-features` home block: a slate band of store promises (shipping,
  * warranty, instalments…). Styling: `04-components/madar.scss`.
  */
 export const MadarFeatures = memo(function MadarFeatures({ data }: MadarFeaturesProps) {

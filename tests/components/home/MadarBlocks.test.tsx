@@ -4,6 +4,7 @@ import { fireEvent, render } from '@testing-library/react';
 import { MadarHero } from '../../../app/components/home/MadarHero';
 import { MadarCategories } from '../../../app/components/home/MadarCategories';
 import { MadarFeatures } from '../../../app/components/home/MadarFeatures';
+import { MadarSpotlight } from '../../../app/components/home/MadarSpotlight';
 
 vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
   Link: ({ to, children, className }: { to: string; children?: React.ReactNode; className?: string }) => (
@@ -71,8 +72,8 @@ describe('MadarCategories', () => {
     );
     const cards = container.querySelectorAll('a.madar-cat');
     expect(cards).toHaveLength(2);
-    expect(cards[0].className).toContain('madar-card--emerald');
-    expect(cards[1].className).toContain('madar-card--pink');
+    expect(cards[0].className).toContain('madar-card--slate');
+    expect(cards[1].className).toContain('madar-card--bronze');
   });
 
   it('renders nothing when neither the block nor the store has categories', () => {
@@ -99,5 +100,36 @@ describe('MadarFeatures', () => {
       <MadarFeatures data={{ items: [{ title: 'Fast shipping' }, { subtitle: 'no title' }] }} />
     );
     expect(container.querySelectorAll('.madar-feature')).toHaveLength(1);
+  });
+});
+
+describe('MadarSpotlight', () => {
+  const specs = [
+    { value: '16GB', label: 'RAM' },
+    { value: '14in', label: 'Screen' },
+    { value: '18h', label: 'Battery' },
+    { value: '1.2kg', label: 'Weight' },
+    { value: 'extra', label: 'ignored' },
+  ];
+
+  it('floats up to four specs and draws the device when there is no photo', () => {
+    const { container } = render(<MadarSpotlight data={{ title: 'Fast', specs }} />);
+    expect(container.querySelectorAll('.madar-spot__call')).toHaveLength(4);
+    expect(container.querySelector('.madar-spot__art svg')).toBeTruthy();
+  });
+
+  it("shows the merchant's photo and colour", () => {
+    const { container } = render(
+      <MadarSpotlight data={{ title: 'Fast', image: '/laptop.png', bg_color: '#223344', specs }} />
+    );
+    expect(container.querySelector('.madar-spot__art img')?.getAttribute('src')).toBe('/laptop.png');
+    expect((container.querySelector('.madar-spot') as HTMLElement).style.getPropertyValue('--spot-bg')).toBe('#223344');
+  });
+
+  it('ignores a colour that is not hex, and renders nothing when empty', () => {
+    const { container, rerender } = render(<MadarSpotlight data={{ title: 'x', bg_color: 'red;}' }} />);
+    expect((container.querySelector('.madar-spot') as HTMLElement).getAttribute('style')).toBeNull();
+    rerender(<MadarSpotlight data={{}} />);
+    expect(container.innerHTML).toBe('');
   });
 });

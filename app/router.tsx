@@ -26,6 +26,10 @@ import {
   MadarCategories,
   MadarProductsTabs,
   MadarFeatures,
+  MadarDeal,
+  MadarFinder,
+  MadarSpotlight,
+  MadarBrands,
 } from './components/home';
 import { Blog } from './components/home/Blog';
 import {
@@ -90,13 +94,17 @@ registerHomeComponents({
   'madar-categories': MadarCategories,
   'madar-products-tabs': MadarProductsTabs,
   'madar-features': MadarFeatures,
+  'madar-deal': MadarDeal,
+  'madar-finder': MadarFinder,
+  'madar-spotlight': MadarSpotlight,
+  'madar-brands': MadarBrands,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
 // the literal `styleN` values; this covers the semantic `view_style`s too.
 // `custom-testimonials` gets `s-block--full-bg` so the gray band runs edge-to-edge.
 registerHomeComponentConfig({
-  // Madar blocks: the dark hero and the emerald band run edge to edge.
+  // Madar blocks: the dark hero and the slate band run edge to edge.
   'madar-hero': {
     className: 's-block s-block--madar-hero s-block--full-bg',
     height: 'clamp(560px, 52vw, 680px)',
@@ -108,6 +116,10 @@ registerHomeComponentConfig({
     placeholder: <SliderSkeleton />,
   },
   'madar-features': { className: 's-block s-block--madar-features s-block--full-bg', height: '160px' },
+  'madar-deal': { className: 's-block s-block--madar-deal', height: '440px' },
+  'madar-finder': { className: 's-block s-block--madar-finder', height: '520px' },
+  'madar-spotlight': { className: 's-block s-block--madar-spotlight', height: '400px' },
+  'madar-brands': { className: 's-block s-block--madar-brands', height: '220px' },
   'featured-products': featuredProductsConfig,
   'featured-products-special-offer': featuredProductsConfig,
   'featured-products-special-product': featuredProductsConfig,

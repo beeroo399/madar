@@ -26,7 +26,7 @@ export interface MadarCategoriesProps {
 }
 
 /** Card colours, in order; they repeat after five. */
-const CARD_STYLES = ['emerald', 'pink', 'berry', 'olive', 'dark'];
+const CARD_STYLES = ['slate', 'bronze', 'price', 'cream', 'dark'];
 
 /** How many of the store's categories show when the merchant picked none. */
 const MAX_FALLBACK = 8;

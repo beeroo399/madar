@@ -2,14 +2,15 @@ import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { blockLinkUrl } from '../../lib/blockLink';
 
-/** Madar palette defaults (the bird palette the theme was designed with). */
+/** Madar v2 palette defaults: navy, bronze, slate blue and cream. */
 export const MADAR_DEFAULTS = {
-  madar_color_dark: '#102B30',
-  madar_color_pink: '#F44A88',
-  madar_color_berry: '#BE3A6B',
-  madar_color_emerald: '#037356',
-  madar_color_olive: '#B5BC66',
-  madar_color_bg: '#F6F7EC',
+  madar_color_dark: '#152840',
+  madar_color_accent: '#B67A42',
+  madar_color_cta: '#9C6533',
+  madar_color_price: '#8F5A2B',
+  madar_color_slate: '#647789',
+  madar_color_cream: '#F0D5AF',
+  madar_color_bg: '#FAF6EF',
 } as const;
 
 const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
@@ -28,29 +29,27 @@ function colorSetting(settings: Record<string, unknown> | undefined, id: keyof t
 export function MadarVars() {
   const { theme } = useTwilight();
   const settings = theme?.settings as Record<string, unknown> | undefined;
-  // Madar's pink and dark replace the store's own brand colour (which the engine
-  // writes inline on <html>, hence !important) unless the merchant turns it off.
+  // Madar's button colour and navy replace the store's own brand colour (which the
+  // engine writes inline on <html>, hence !important) unless the merchant turns it off.
+  // Buttons use the deep bronze with white text: the lighter bronze fails 4.5:1 contrast.
   const brand =
     settings?.madar_brand_palette === false
       ? ''
       : ':root{' +
-        '--color-primary:var(--madar-pink)!important;' +
-        '--color-primary-dark:var(--madar-berry)!important;' +
-        '--color-primary-light:color-mix(in srgb,var(--madar-pink) 70%,#fff)!important;' +
-        '--color-secondary:var(--madar-pink)!important;' +
+        '--color-primary:var(--madar-cta)!important;' +
+        '--color-primary-dark:var(--madar-price)!important;' +
+        '--color-primary-light:color-mix(in srgb,var(--madar-accent) 55%,#fff)!important;' +
+        '--color-secondary:var(--madar-accent)!important;' +
         '--color-title:var(--madar-dark)!important;' +
-        '--color-primary-reverse:var(--madar-dark)!important;' +
-        '--color-text-reverse:var(--madar-dark)!important;' +
-        '--color-reverse-text:var(--madar-dark)!important;' +
+        '--color-primary-reverse:#FFFFFF!important;' +
+        '--color-text-reverse:#FFFFFF!important;' +
+        '--color-reverse-text:#FFFFFF!important;' +
         '}';
   const css =
     ':root{' +
-    `--madar-dark:${colorSetting(settings, 'madar_color_dark')};` +
-    `--madar-pink:${colorSetting(settings, 'madar_color_pink')};` +
-    `--madar-berry:${colorSetting(settings, 'madar_color_berry')};` +
-    `--madar-emerald:${colorSetting(settings, 'madar_color_emerald')};` +
-    `--madar-olive:${colorSetting(settings, 'madar_color_olive')};` +
-    `--madar-bg:${colorSetting(settings, 'madar_color_bg')};` +
+    (Object.keys(MADAR_DEFAULTS) as (keyof typeof MADAR_DEFAULTS)[])
+      .map((id) => `--madar-${id.replace('madar_color_', '')}:${colorSetting(settings, id)};`)
+      .join('') +
     '}' +
     brand;
   return <style id="madar-vars" dangerouslySetInnerHTML={{ __html: css }} />;

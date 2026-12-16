@@ -8,6 +8,8 @@ import { withImageFallback } from '../../lib/productImage';
 import { withPriceDash } from '../../lib/priceDash';
 import { useShowPriceAsDash } from './PriceAmount';
 import { WishlistHeartButton } from './WishlistHeartButton';
+import { useCompare } from '../../hooks/useCompare';
+import { parseSpecs, looksLikeSpecs } from '../../lib/specs';
 
 type ProductCardProps = ComponentProps<typeof EngineProductCard>;
 
@@ -38,6 +40,7 @@ type ProductCardProps = ComponentProps<typeof EngineProductCard>;
 export function ProductCard(props: ProductCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [footerEl, setFooterEl] = useState<HTMLElement | null>(null);
+  const [mainEl, setMainEl] = useState<HTMLElement | null>(null);
   const showPriceAsDash = useShowPriceAsDash();
   const { product, isPlaceholder } = useMemo(() => {
     const withImage = withImageFallback(props.product);
@@ -65,6 +68,7 @@ export function ProductCard(props: ProductCardProps) {
       if (originalWishlistBtn) originalWishlistBtn.style.display = 'none';
 
       setFooterEl(vertical.querySelector<HTMLElement>('.s-product-card-content-footer'));
+      setMainEl(vertical.querySelector<HTMLElement>('.s-product-card-content-main'));
     };
 
     sync();
@@ -73,17 +77,40 @@ export function ProductCard(props: ProductCardProps) {
     return () => observer.disconnect();
   }, []);
 
+  // Madar: a subtitle written as specs ("البطارية: ٤٠ ساعة | ١٤ إنش") shows as chips
+  // instead of a line of text (lib/specs.ts); a plain sentence stays as the engine draws it.
+  const specs = looksLikeSpecs(props.product.subtitle) ? parseSpecs(props.product.subtitle, 3) : [];
+
   return (
     <div
       ref={ref}
       style={{ display: 'contents' }}
       data-image-placeholder={isPlaceholder ? 'true' : undefined}
+      data-madar-specs={specs.length ? 'true' : undefined}
     >
       <EngineProductCard {...props} product={product} />
+      {mainEl &&
+        specs.length > 0 &&
+        createPortal(
+          <ul className="madar-spec-chips">
+            {specs.map((spec, index) => (
+              <li key={index}>{spec.value}</li>
+            ))}
+          </ul>,
+          mainEl
+        )}
       {footerEl &&
         createPortal(
-          // List responses send the id as a numeric string; the wishlist holds numbers.
-          <FooterWishlistButton productId={Number(props.product.id)} />,
+          <>
+            {/* List responses send the id as a numeric string; the wishlist holds numbers. */}
+            <FooterWishlistButton productId={Number(props.product.id)} />
+            <FooterCompareButton
+              id={Number(props.product.id)}
+              name={props.product.name}
+              image={props.product.image?.url}
+              url={props.product.url}
+            />
+          </>,
           footerEl
         )}
     </div>
@@ -106,5 +133,26 @@ function FooterWishlistButton({ productId }: { productId: number }) {
       className={`s-product-card-wishlist-btn animated ${inWishlist ? 's-product-card-wishlist-added pulse-anime' : 'not-added un-favorited'}`}
       onClick={() => wishlist.toggle(productId)}
     />
+  );
+}
+
+/** Madar's "+ قارن" toggle: adds the device to the compare tray (hooks/useCompare.ts). */
+function FooterCompareButton({ id, name, image, url }: { id: number; name: string; image?: string; url?: string }) {
+  const { t } = useTranslation();
+  const compare = useCompare();
+  const added = compare.has(id);
+  return (
+    <button
+      type="button"
+      className={`madar-compare-btn${added ? ' is-added' : ''}`}
+      aria-pressed={added}
+      aria-label={t('madar.compare.toggle', 'Add or remove from compare') + ': ' + name}
+      title={added ? t('madar.compare.added', 'In compare') : t('madar.compare.add', 'Compare')}
+      onClick={() => compare.toggle({ id, name, image, url })}
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <path d="M8 4v16M16 4v16M4 8h8M12 16h8" />
+      </svg>
+    </button>
   );
 }

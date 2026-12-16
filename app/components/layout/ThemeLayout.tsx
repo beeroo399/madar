@@ -17,6 +17,7 @@ import { canSwitchScope } from '../../lib/storeSwitchers';
 import { useColorScheme, useIsDark } from '../../hooks/useColorScheme';
 import { useHydrated } from '../../hooks/useHydrated';
 import { MadarAnnouncement, MadarVars, useMadarMotion } from './MadarTheme';
+import { MadarCompareTray } from './MadarCompareTray';
 
 /**
  * Theme layout — passed to `<TwilightProvider layout={ThemeLayout}>` in
@@ -207,6 +208,7 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
             to `.store-footer` (a "recently viewed" section on agran): inside a boundary still
             waiting, React found their nodes, failed to hydrate (React #418) and dropped them. */}
         <Footer />
+        <MadarCompareTray />
         <MobileBottomBar
           navOpen={navOpen}
           onOpenNav={() => setNavOpen(true)}

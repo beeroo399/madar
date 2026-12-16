@@ -118,47 +118,57 @@
     {
       "type": "string",
       "icon": "sicon-color-palette",
-      "label": "اللون الداكن (الهيدر والفوتر والواجهة)",
+      "label": "اللون الكحلي (الهيدر والفوتر والواجهة)",
       "id": "madar_color_dark",
       "format": "color",
       "required": false,
-      "value": "#102B30"
+      "value": "#152840"
     },
     {
       "type": "string",
       "icon": "sicon-color-palette",
-      "label": "اللون الوردي (الأزرار والتمييز)",
-      "id": "madar_color_pink",
+      "label": "اللون البرونزي (اللمسات والزخارف)",
+      "id": "madar_color_accent",
       "format": "color",
       "required": false,
-      "value": "#F44A88"
+      "value": "#B67A42"
     },
     {
       "type": "string",
       "icon": "sicon-color-palette",
-      "label": "اللون التوتي (الأسعار)",
-      "id": "madar_color_berry",
+      "label": "لون الأزرار",
+      "id": "madar_color_cta",
       "format": "color",
       "required": false,
-      "value": "#BE3A6B"
+      "value": "#9C6533",
+      "description": "اختر لونًا داكنًا كفاية ليظهر عليه النص الأبيض بوضوح"
     },
     {
       "type": "string",
       "icon": "sicon-color-palette",
-      "label": "اللون الزمردي",
-      "id": "madar_color_emerald",
+      "label": "لون الأسعار",
+      "id": "madar_color_price",
       "format": "color",
       "required": false,
-      "value": "#037356"
+      "value": "#8F5A2B"
     },
     {
       "type": "string",
       "icon": "sicon-color-palette",
-      "label": "اللون الزيتي",
-      "id": "madar_color_olive",
+      "label": "اللون الأزرق الرمادي (بانر المواصفات والمقارنة)",
+      "id": "madar_color_slate",
       "format": "color",
       "required": false,
-      "value": "#B5BC66"
+      "value": "#647789"
+    },
+    {
+      "type": "string",
+      "icon": "sicon-color-palette",
+      "label": "اللون الكريمي",
+      "id": "madar_color_cream",
+      "format": "color",
+      "required": false,
+      "value": "#F0D5AF"
     },
     {
       "type": "string",
@@ -167,7 +177,7 @@
       "id": "madar_color_bg",
       "format": "color",
       "required": false,
-      "value": "#F6F7EC"
+      "value": "#FAF6EF"
     },
     {
       "id": "dark_mode",
@@ -1021,6 +1031,484 @@
           "value": 8,
           "minimum": 4,
           "maximum": 16
+        }
+      ]
+    },
+    {
+      "key": "8341d5b8-604c-575a-b5e1-d40ce3fc5b2a",
+      "title": {
+        "ar": "عرض اليوم مع عداد",
+        "en": "Madar deal of the day"
+      },
+      "icon": "sicon-time",
+      "path": "home.madar-deal",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "madar-deal-desc",
+          "value": "<div>جهاز واحد بعرض وعداد تنازلي حي ينتهي مع نهاية الخصم المحدد في المنتج، أو نهاية اليوم إذا ما للخصم تاريخ انتهاء. إذا ما اخترت منتج يظهر أول منتج عليه تخفيض.</div>"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "عنوان صغير",
+          "id": "kicker",
+          "format": "text",
+          "multilanguage": true,
+          "required": false,
+          "value": "عرض اليوم",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان (اتركه فارغًا ليظهر اسم المنتج)",
+          "id": "title",
+          "format": "text",
+          "multilanguage": true,
+          "required": false,
+          "value": null,
+          "minLength": 0,
+          "maxLength": 80
+        },
+        {
+          "id": "products",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "المنتج",
+          "icon": "sicon-keyboard_arrow_down",
+          "selected": [],
+          "options": [],
+          "source": "products",
+          "multichoice": false,
+          "searchable": true,
+          "required": false,
+          "maxLength": 1
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "نص الزر",
+          "id": "button_text",
+          "format": "text",
+          "multilanguage": true,
+          "required": false,
+          "value": "اغتنم العرض",
+          "minLength": 0,
+          "maxLength": 30
+        }
+      ]
+    },
+    {
+      "key": "ec070c70-9365-5cc3-a592-6d684940f9f4",
+      "title": {
+        "ar": "ساعدني أختار",
+        "en": "Madar help me choose"
+      },
+      "icon": "sicon-search",
+      "path": "home.madar-finder",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "madar-finder-desc",
+          "value": "<div>يختار العميل وش استخدامه وميزانيته، ويعرض له البلوك أنسب الأجهزة من التصنيف المرتبط بالاستخدام وضمن الميزانية. اربط كل استخدام بتصنيف (حتى ٤).</div>"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "multilanguage": true,
+          "required": false,
+          "value": "ساعدني أختار",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "الوصف",
+          "id": "subtitle",
+          "format": "textarea",
+          "multilanguage": true,
+          "required": false,
+          "value": "قل لنا وش تبي الجهاز له وكم ميزانيتك، ونرشّح لك الأنسب.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "الاستخدام ١",
+          "id": "use1_label",
+          "format": "text",
+          "multilanguage": true,
+          "required": false,
+          "value": "شغل ودراسة",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        {
+          "id": "use1_category",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "تصنيف الاستخدام ١",
+          "icon": "sicon-keyboard_arrow_down",
+          "selected": [],
+          "options": [],
+          "source": "categories",
+          "multichoice": false,
+          "searchable": true,
+          "required": false,
+          "maxLength": 1
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "الاستخدام ٢",
+          "id": "use2_label",
+          "format": "text",
+          "multilanguage": true,
+          "required": false,
+          "value": "ألعاب",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        {
+          "id": "use2_category",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "تصنيف الاستخدام ٢",
+          "icon": "sicon-keyboard_arrow_down",
+          "selected": [],
+          "options": [],
+          "source": "categories",
+          "multichoice": false,
+          "searchable": true,
+          "required": false,
+          "maxLength": 1
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "الاستخدام ٣",
+          "id": "use3_label",
+          "format": "text",
+          "multilanguage": true,
+          "required": false,
+          "value": "رياضة",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        {
+          "id": "use3_category",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "تصنيف الاستخدام ٣",
+          "icon": "sicon-keyboard_arrow_down",
+          "selected": [],
+          "options": [],
+          "source": "categories",
+          "multichoice": false,
+          "searchable": true,
+          "required": false,
+          "maxLength": 1
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "الاستخدام ٤",
+          "id": "use4_label",
+          "format": "text",
+          "multilanguage": true,
+          "required": false,
+          "value": "سفر",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        {
+          "id": "use4_category",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "تصنيف الاستخدام ٤",
+          "icon": "sicon-keyboard_arrow_down",
+          "selected": [],
+          "options": [],
+          "source": "categories",
+          "multichoice": false,
+          "searchable": true,
+          "required": false,
+          "maxLength": 1
+        },
+        {
+          "id": "budgets",
+          "type": "collection",
+          "format": "collection",
+          "required": false,
+          "minLength": 0,
+          "maxLength": 4,
+          "item_label": "ميزانية",
+          "label": "الميزانيات",
+          "value": [
+            {
+              "budgets.label": "اقتصادي",
+              "budgets.max": 1000
+            },
+            {
+              "budgets.label": "متوسط",
+              "budgets.max": 3000
+            },
+            {
+              "budgets.label": "بدون حدود",
+              "budgets.max": 0
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "اسم الميزانية",
+              "id": "budgets.label",
+              "format": "text",
+              "multilanguage": true,
+              "required": false,
+              "value": null,
+              "minLength": 0,
+              "maxLength": 30
+            },
+            {
+              "type": "number",
+              "icon": "sicon-wallet",
+              "label": "أعلى سعر (اكتب ٠ لبدون حد)",
+              "id": "budgets.max",
+              "format": "integer",
+              "required": false,
+              "value": 0,
+              "minimum": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "8bf991cb-e5d8-55d1-b977-1ca56415e9f7",
+      "title": {
+        "ar": "بانر المواصفات",
+        "en": "Madar spec spotlight"
+      },
+      "icon": "sicon-image",
+      "path": "home.madar-spotlight",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "madar-spot-desc",
+          "value": "<div>صورة جهاز تحوم حولها أهم ٤ مواصفات. ارفع صورة PNG بخلفية شفافة لأجمل نتيجة؛ وبدون صورة يظهر رسم خطي للجهاز.</div>"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "id": "image",
+          "label": "صورة المنتج",
+          "format": "image",
+          "required": false,
+          "value": null,
+          "placeholder": null,
+          "description": "* يفضّل PNG بخلفية شفافة بمقاس 800×800 بكسل"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "عنوان صغير",
+          "id": "kicker",
+          "format": "text",
+          "multilanguage": true,
+          "required": false,
+          "value": "لابتوبات · وصل حديثًا",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "multilanguage": true,
+          "required": false,
+          "value": "أداء يخلّص شغلك قبل قهوتك",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "نص الزر",
+          "id": "button_text",
+          "format": "text",
+          "multilanguage": true,
+          "required": false,
+          "value": "تعرّف عليه",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        {
+          "type": "items",
+          "icon": "sicon-link",
+          "id": "url",
+          "label": "رابط الزر",
+          "format": "variable-list",
+          "required": false,
+          "value": null,
+          "searchable": true,
+          "source": "custom",
+          "sources": [
+            {
+              "label": "منتج",
+              "key": "products",
+              "value": "products"
+            },
+            {
+              "label": "تصنيف",
+              "key": "categories",
+              "value": "categories"
+            },
+            {
+              "label": "ماركة تجارية",
+              "key": "brands",
+              "value": "brands"
+            },
+            {
+              "label": "صفحة تعريفية",
+              "key": "pages",
+              "value": "pages"
+            },
+            {
+              "label": "رابط خارجي",
+              "key": "custom",
+              "value": "custom"
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "icon": "sicon-color-palette",
+          "label": "لون الخلفية (اتركه للون الأزرق الرمادي)",
+          "id": "bg_color",
+          "format": "color",
+          "required": false,
+          "value": "#4F6276"
+        },
+        {
+          "id": "specs",
+          "type": "collection",
+          "format": "collection",
+          "required": false,
+          "minLength": 0,
+          "maxLength": 4,
+          "item_label": "مواصفة",
+          "label": "المواصفات",
+          "value": [
+            {
+              "specs.value": "١٦ جيجا",
+              "specs.label": "ذاكرة عشوائية"
+            },
+            {
+              "specs.value": "١٤ إنش",
+              "specs.label": "شاشة بدقة عالية"
+            },
+            {
+              "specs.value": "١٨ ساعة",
+              "specs.label": "عمر البطارية"
+            },
+            {
+              "specs.value": "١.٢ كجم",
+              "specs.label": "وزن خفيف"
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "القيمة",
+              "id": "specs.value",
+              "format": "text",
+              "multilanguage": true,
+              "required": false,
+              "value": null,
+              "minLength": 0,
+              "maxLength": 20
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "الوصف",
+              "id": "specs.label",
+              "format": "text",
+              "multilanguage": true,
+              "required": false,
+              "value": null,
+              "minLength": 0,
+              "maxLength": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "b1dfde39-468c-5012-a638-ead57f14c5e6",
+      "title": {
+        "ar": "تسوّق حسب الماركة",
+        "en": "Madar shop by brand"
+      },
+      "icon": "sicon-award",
+      "path": "home.madar-brands",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان",
+          "id": "title",
+          "format": "text",
+          "multilanguage": true,
+          "required": false,
+          "value": "ماركات تثق فيها",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "نص رابط كل الماركات",
+          "id": "all_text",
+          "format": "text",
+          "multilanguage": true,
+          "required": false,
+          "value": "كل الماركات",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        {
+          "id": "brands",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "الماركات (اتركها فارغة لعرض ماركات المتجر)",
+          "icon": "sicon-keyboard_arrow_down",
+          "selected": [],
+          "options": [],
+          "source": "brands",
+          "multichoice": true,
+          "searchable": true,
+          "required": false,
+          "maxLength": 12
         }
       ]
     },
