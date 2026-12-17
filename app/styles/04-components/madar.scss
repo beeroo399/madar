@@ -349,6 +349,8 @@ html[data-color-scheme='dark'] body.theme-madar { background-color: rgb(var(--th
 }
 
 /* ---------- v2: compare tray ---------- */
+.madar-tray-spacer { height: 84px; }
+@media (max-width: 767px) { .madar-tray-spacer { height: 150px; } }
 .madar-tray {
   position: fixed; inset-inline: 0; bottom: var(--twilight-bottom-inset, 0px); z-index: 40;
   background: var(--madar-dark); color: var(--madar-light);
@@ -492,7 +494,7 @@ html[data-color-scheme='dark'] body.theme-madar { background-color: rgb(var(--th
   }
   &__badges {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none;
-    li { display: flex; align-items: center; gap: .6rem; border-radius: 16px; padding: .75rem .85rem; background: var(--madar-dark); color: var(--madar-light); font-size: .82rem; line-height: 1.5; }
+    li { display: flex; align-items: center; gap: .55rem; border-radius: 16px; padding: .7rem .75rem; background: var(--madar-dark); color: var(--madar-light); font-size: .82rem; line-height: 1.5; }
     svg { flex: 0 0 auto; color: var(--madar-cream); }
   }
   &__compare {
