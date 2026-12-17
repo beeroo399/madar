@@ -293,7 +293,8 @@ html[data-color-scheme='dark'] body.theme-madar { background-color: rgb(var(--th
   .s-product-card-entry .s-product-card-promotion-title {
     background-color: var(--madar-price) !important; color: #FFFFFF !important; border-radius: 999px;
   }
-  .s-product-card-content-footer .s-button-element {
+  // The add-to-cart only: the wishlist heart beside it is an icon button too (.s-button-icon).
+  .s-product-card-content-footer .s-button-element:not(.s-button-icon) {
     border-radius: 999px; font-weight: 700;
     background-color: var(--madar-cta); border-color: var(--madar-cta); color: #FFFFFF;
     transition: transform .3s $ease, box-shadow .3s;
@@ -524,8 +525,14 @@ html[data-color-scheme='dark'] body.theme-madar { background-color: rgb(var(--th
 .theme-madar .store-footer {
   background-color: var(--madar-dark);
   color: var(--madar-muted);
-  a:hover { color: var(--madar-accent); }
+  // The footer is always navy in Madar, so the starter's light-footer text colours
+  // (headings text-gray-900, links and copyright in greys) would vanish on it.
+  h3, .text-gray-900, .text-gray-800 { color: #FFFFFF !important; }
+  a, .text-gray-400, .text-gray-500, .text-gray-600, .text-gray-700, .s-menu-footer-item { color: var(--madar-muted) !important; }
+  a:hover { color: var(--madar-cream) !important; }
 }
+.theme-madar .s-product-card-content-footer .s-product-card-wishlist-btn,
+.theme-madar .s-product-card-content-footer > .s-button-wrap .s-button-icon { color: var(--madar-dark); }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
