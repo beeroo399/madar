@@ -46,3 +46,9 @@ Add a row here, and say at the top of the file's doc comment what differs from t
 only when a hook slot, the `registry`, or a home-component key can't do the job: every fork is
 code you now maintain by hand. See
 [Fork a built-in route](https://docs.salla.dev/twilight/react/recipes/fork-a-built-in-route).
+
+## Madar additions inside forked files
+
+- `app/components/cart/CartPage.tsx`: renders `MadarCartSuggestions` right after the `cart:items.end` hook slot. Keep it when re-syncing the fork.
+- `app/components/product/ProductPage.tsx`: renders `MadarProductExtras` (spec cards, trust badges, compare toggle) right after the `product:single.form.end` hook slot. Keep it when re-syncing the fork.
+- `app/components/product/ProductCard.tsx`: portals Madar's spec chips into the card body and a compare toggle into the footer, beside the wishlist heart.

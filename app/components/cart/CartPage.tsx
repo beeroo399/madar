@@ -12,6 +12,7 @@ import { loyalty } from '@salla.sa/twilight-theme-engine/api/loyalty';
 import { cart } from '@salla.sa/twilight-theme-engine/api/cart';
 import type { CartPageProps } from '@salla.sa/twilight-theme-engine/routes/cart';
 import { CartItem } from './CartItem';
+import { MadarCartSuggestions } from './MadarCartSuggestions';
 
 /** Whether a failed request was answered 404 (the engine's API client throws ky's `HTTPError`). */
 function isNotFound(error: unknown): boolean {
@@ -179,6 +180,8 @@ function CartPageContent({ page }: CartPageProps) {
 
           <SallaOffer />
           <HookSlot name="cart:items.end" />
+          {/* Madar: related accessories for the first device in the cart */}
+          <MadarCartSuggestions />
         </div>
 
         <CartSummary

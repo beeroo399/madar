@@ -140,5 +140,7 @@
   "madar.finder.use": "What is it for?",
   "madar.finder.budget": "Your budget",
   "madar.finder.all": "See all options",
-  "madar.finder.none": "Nothing in this budget yet. Try a higher one."
+  "madar.finder.none": "Nothing in this budget yet. Try a higher one.",
+  "madar.compare.add_device": "Add to compare",
+  "madar.cart.suggest": "Suits your device"
 }

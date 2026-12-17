@@ -13,6 +13,7 @@ import type { ProductPageProps } from '@salla.sa/twilight-theme-engine/routes/pr
 import { ProductGallery } from './ProductGallery';
 import { ProductDetails } from './ProductDetails';
 import { AddToCartForm } from './AddToCartForm';
+import { MadarProductExtras } from './MadarProductExtras';
 import { BlockHookSlot } from '../common';
 import { ProductsSlider } from '../home';
 
@@ -134,6 +135,8 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
             <HookSlot name="product:single.form.start" />
             <AddToCartForm product={product} stickyAddToCart={theme.settings.sticky_add_to_cart} />
             <HookSlot name="product:single.form.end" />
+            {/* Madar: spec cards, trust badges and the compare toggle */}
+            <MadarProductExtras product={product} />
             {/* Twig renders this hook and its merchant blocks after the form */}
             <HookSlot name="product:single.description.end" context={{ product }} />
             <PageBlocks hook="product:single.description.end" scope={blockScope} />

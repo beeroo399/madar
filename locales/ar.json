@@ -140,5 +140,7 @@
   "madar.finder.use": "وش تبي الجهاز له؟",
   "madar.finder.budget": "ميزانيتك",
   "madar.finder.all": "شوف كل الخيارات",
-  "madar.finder.none": "ما فيه أجهزة ضمن هالميزانية حاليًا، جرّب ميزانية أعلى."
+  "madar.finder.none": "ما فيه أجهزة ضمن هالميزانية حاليًا، جرّب ميزانية أعلى.",
+  "madar.compare.add_device": "أضف للمقارنة",
+  "madar.cart.suggest": "ناسب جهازك"
 }

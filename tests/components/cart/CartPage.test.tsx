@@ -32,6 +32,9 @@ let cartData = makeCart();
 // Set to make `cart/<id>` fail, as an error response does.
 let cartError: Error | null = null;
 
+// Madar's suggestions row loads its own products; covered on its own.
+vi.mock('../../../app/components/cart/MadarCartSuggestions', () => ({ MadarCartSuggestions: () => null }));
+
 vi.mock('@salla.sa/twilight-components-react/conditional-offer', () => ({
   SallaConditionalOffer: () => null,
 }));
