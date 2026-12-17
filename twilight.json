@@ -1,11 +1,11 @@
 {
   "type": "react",
   "name": {
-    "ar": "مدار",
-    "en": "Madaar"
+    "ar": "Madaar",
+    "en": "Madar Smart"
   },
-  "repository": "https://github.com/beeroo399/madar",
-  "author_email": "beeroo399@users.noreply.github.com",
+  "repository": "https://github.com/beeroo399/madar-smart",
+  "author_email": "abeer.themes@gmail.com",
   "features": [
     "mega-menu",
     "fonts",
@@ -3482,9 +3482,9 @@
       "is_default": false
     }
   ],
-  "support_url": "https://salla.com/",
+  "support_url": "https://drive.google.com/file/d/1UNRy22t6RaeJ7PGpVJyW2qrkRf-YNNQ7/view",
   "description": {
-    "ar": "ثيم متحرك بألوان حيوية لمتاجر الإلكترونيات والأجهزة الذكية: واجهة بشرائح تتوسع تلقائيًا، أقسام ملونة، وتبويبات منتجات.",
-    "en": "A vibrant animated theme for electronics and smart-device stores: expanding hero panels, colorful categories and product tabs."
+    "ar": "ثيم متخصص لمتاجر الإلكترونيات والأجهزة الذكية بهوية كحلية وبرونزية هادئة: مقارنة الأجهزة جنبًا إلى جنب، مواصفات واضحة على كل منتج، عرض اليوم بعداد تنازلي، «ساعدني أختار» حسب الاستخدام والميزانية، بانر مواصفات، تسوّق حسب الماركة، شارات ثقة، وإكسسوارات مقترحة في السلة.",
+    "en": "A theme built for electronics and smart-device stores, in a calm navy and bronze identity: side-by-side device compare, clear specs on every product, a deal-of-the-day countdown, a \"help me choose\" finder by use and budget, a spec spotlight banner, shop by brand, trust badges and accessory suggestions in the cart."
   }
 }
