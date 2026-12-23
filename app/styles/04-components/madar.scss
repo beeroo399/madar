@@ -146,8 +146,11 @@ html[data-color-scheme='dark'] body.theme-madar { background-color: rgb(var(--th
   .site-header__topnav-action + .site-header__topnav-action::before,
   .site-header__topnav-action + .site-header__topnav-contacts::before { background: rgba(255, 255, 255, .15); }
   // Guest account icon (salla-user-menu's login button) arrives grey: same light colour as the other header icons.
+  // Its SVG path has no fill of its own (so it draws black): fill it with the text colour.
   .site-header__bar .s-user-menu-login-btn,
   .site-header__bar .s-user-menu-login-btn svg { color: var(--madar-light) !important; opacity: 1; }
+  .site-header__bar .s-user-menu-login-btn svg,
+  .site-header__bar .s-user-menu-login-btn svg path { fill: currentColor !important; }
   .site-header__bar .s-user-menu-login-btn:hover,
   .site-header__bar .s-user-menu-login-btn:hover svg { color: var(--madar-accent) !important; }
   .site-header__mainmenu .sub-menu a, .site-header__mainmenu [class*='dropdown'] a { color: inherit; opacity: 1; }
